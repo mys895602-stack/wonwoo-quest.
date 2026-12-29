@@ -1,0 +1,10 @@
+{
+  "name": "WONWOO QUEST 水泥猫回家任务",
+  "short_name": "WONWOO QUEST",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9ddf5",
+  "theme_color": "#d7c6ef",
+  "description": "全圆佑退伍倒计时与每日爪印打卡"
+}

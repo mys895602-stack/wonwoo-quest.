@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d7c6ef"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>WONWOO QUEST｜水泥猫回家任务</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+:root{--ink:#40345d;--purple:#8d73b5;--lilac:#d9c8ef;--pink:#f5d9e9;--cream:#fff8e9;--blue:#d9e7f2;--green:#c9dfc8;--shadow:#594875}
+*{box-sizing:border-box}body{margin:0;background:#d8c9e9;color:var(--ink);font-family:"Courier New","PingFang SC",monospace;image-rendering:pixelated}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 4px)}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:12px 12px 24px;background:linear-gradient(180deg,#e9ddf5,#d8c9e9 60%,#e9d8e8);border-left:4px solid #c2afd9;border-right:4px solid #c2afd9}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:7px 3px 12px;font-size:10px;font-weight:bold;letter-spacing:1px}
+.topbar .coin{background:var(--cream);border:2px solid var(--shadow);padding:6px 8px;box-shadow:3px 3px 0 var(--shadow)}
+.brand{font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.7}
+.screen{background:var(--cream);border:4px solid var(--shadow);box-shadow:5px 5px 0 #a28bbd;border-radius:3px;padding:13px;margin-bottom:13px;position:relative}
+.screen:after{content:"";position:absolute;inset:4px;border:1px dashed #c7b4d9;pointer-events:none}
+.hero{background:#cdbce5;text-align:center;padding:13px 10px 9px}
+.hero .level{font-size:9px;letter-spacing:2px;background:var(--cream);display:inline-block;padding:6px 9px;border:2px solid var(--shadow);box-shadow:2px 2px 0 var(--shadow)}
+.hero h1{font-family:"Press Start 2P",monospace;font-size:16px;line-height:1.8;margin:13px 0 3px}
+.hero p{font-size:11px;margin:4px 0 7px}
+.catframe{height:155px;display:flex;justify-content:center;align-items:center;position:relative}
+.catframe img{height:145px;max-width:85%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 #75638f)}
+.bubble{position:absolute;right:4px;bottom:6px;background:#fff8e9;border:2px solid var(--shadow);padding:6px;font-size:9px;transform:rotate(2deg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#f4e9f5;border:3px solid var(--shadow);box-shadow:3px 3px 0 #a28bbd;padding:11px 8px;text-align:center;min-width:0}
+.stat h2{font-size:10px;margin:0 0 9px}.big{font-family:"Press Start 2P",monospace;font-size:17px;line-height:1.6}.tiny{font-size:9px;line-height:1.6;margin-top:5px}
+.label{font-size:9px;color:#6e5b88}
+button{font-family:inherit;font-weight:bold;cursor:pointer}
+.pixelbtn{background:#9278b7;color:white;border:3px solid var(--shadow);padding:9px 11px;box-shadow:3px 3px 0 var(--shadow);font-size:10px}
+.pixelbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.pixelbtn.done{background:#83a88c}
+.title{font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.8;margin:0 0 11px}
+.checkrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.day{text-align:center;font-size:8px}.paw{margin-top:4px;height:29px;background:#eee4f3;border:2px solid #c6b4d8;display:grid;place-items:center;font-size:14px}.paw.on{background:#e6cce4;border-color:#9278b7}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:13px 0}
+.nav button{background:#fdf5e8;border:3px solid var(--shadow);box-shadow:3px 3px 0 #a28bbd;padding:10px 3px;color:var(--ink);font-size:9px;min-height:65px}
+.nav b{display:block;font-size:19px;margin-bottom:5px}
+.panel{background:#fff8e9;border:3px solid var(--shadow);box-shadow:3px 3px 0 #a28bbd;padding:12px;margin-bottom:13px}
+.panel p{font-size:10px;line-height:1.8;margin:4px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.photo{aspect-ratio:1;background:#e8dff0;border:2px dashed #9d88b8;display:grid;place-items:center;position:relative;font-size:9px;text-align:center;overflow:hidden}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover}
+.photo input{position:absolute;inset:0;opacity:0}
+#game{width:100%;height:auto;aspect-ratio:320/170;display:block;background:#dce8f2;border:3px solid var(--shadow);image-rendering:pixelated}.musicbox{background:#eee4f3;border:2px solid #8d73b5;padding:8px;margin-top:8px}.musicbox iframe{width:100%;height:190px;border:0;display:block}.musicnote{font-size:9px;line-height:1.7;margin:6px 0}
+.controls{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.links a{background:#eee4f3;border:2px solid #8d73b5;padding:9px;text-decoration:none;color:var(--ink);font-size:9px;line-height:1.6}
+.ig-links a{background:#f2e6f2;border:3px solid #9278b7;box-shadow:3px 3px 0 #c9b6d9;padding:13px 10px;text-decoration:none;color:var(--ink);font-size:10px;line-height:1.8;text-align:center;display:block}.ig-links a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #c9b6d9}.ig-links strong{display:block;font-size:12px;letter-spacing:1px}.ig-links small{font-size:9px}
+.footer{text-align:center;font-size:8px;line-height:1.8;padding:7px;color:#75638f}
+.hidden{display:none}
+@media(min-width:650px){body{padding:18px 0}.app{border:4px solid var(--shadow);box-shadow:9px 9px 0 #a28bbd}}
+</style>
+</head>
+<body><main class="app">
+<div class="topbar"><div class="brand">WONWOO<br>QUEST</div><div class="coin">♥ CARAT SAVE FILE 01</div><div class="coin">PAW × <span id="pawCount">0</span></div></div>
+<section class="screen hero">
+<div class="level">★ SPECIAL MISSION ★</div>
+<h1>水泥猫回家任务</h1><p>MISSION: WAIT FOR WONWOO!</p>
+<div class="catframe"><img src="cement_cat_pixel.png" alt="像素化水泥猫"><div class="bubble">圆佑呀，等你回家！</div></div>
+<div class="label">DISCHARGE COUNTDOWN</div>
+<div class="big" id="mainDays">D-04</div><p id="exactTime">距离圆佑退伍还有 4 天</p>
+</section>
+<div class="stats">
+<div class="stat"><h2>🎂 BIRTHDAY QUEST</h2><div class="big" id="birthday">---</div><div class="tiny">JULY 17 · WONWOO DAY</div></div>
+<div class="stat"><h2>🐾 DAILY LOGIN</h2><div class="big" id="totalPaws">0</div><div class="tiny">TOTAL PAW PRINTS</div></div>
+</div>
+<section class="panel" style="margin-top:13px">
+<div class="checkrow"><div><h2 class="title">TODAY'S CHECK-IN</h2><p id="todayText">今日任务：留下一个爪印！</p></div><button class="pixelbtn" id="checkBtn" onclick="toggleCheck()">盖爪印！</button></div>
+<div class="week" id="week"></div>
+</section>
+<div class="nav">
+<button onclick="go('photos')"><b>▧</b>相册</button>
+<button onclick="go('live')"><b>▶</b>LIVE</button>
+<button onclick="go('minigame')"><b>🎮</b>小游戏</button>
+<button onclick="go('music')"><b>♫</b>GAM3 BO1</button>
+<button onclick="go('instagram')"><b>◎</b>INSTAGRAM</button>
+<button onclick="go('tmi')"><b>✦</b>TMI</button>
+</div>
+<section class="panel" id="photos"><h2 class="title">WONWOO PHOTO SAVE</h2><p>选择手机里的照片，放进你的私人收藏格。</p><div class="gallery" id="gallery">
+<label class="photo">＋<br>ADD PHOTO<input type="file" accept="image/*" onchange="addPhoto(this)"></label>
+<label class="photo">＋<br>ADD PHOTO<input type="file" accept="image/*" onchange="addPhoto(this)"></label>
+<label class="photo">＋<br>ADD PHOTO<input type="file" accept="image/*" onchange="addPhoto(this)"></label></div></section>
+<section class="panel" id="live"><h2 class="title">GAM3 BO1 / LIVE ARCHIVE</h2><div class="links">
+<a target="_blank" href="https://www.bilibili.com/list/ml3454788534?bvid=BV1AYX7YfEEn">▶ GAM3 BO1 #18<br>B站回放入口</a>
+<a target="_blank" href="https://www.bilibili.com/list/ml3170323323?bvid=BV1GJ4m1H7ok">▶ WONWOO LIVE<br>直播合集</a>
+<a target="_blank" href="https://www.youtube.com/watch?v=UYCbx2MNuAY">▶ GAM3 BO1 ASMR<br>YouTube</a>
+<a target="_blank" href="https://weverse.io/seventeen/live">▶ WEVERSE LIVE<br>官方直播入口</a></div></section>
+<section class="panel" id="instagram"><h2 class="title">WONWOO INSTAGRAM</h2><p>两个独立入口，点开就能直达对应账号 ♡</p><div class="links ig-links">
+<a href="https://www.instagram.com/film_jww/" target="_blank" rel="noopener noreferrer"><strong>◎ FILM_JWW</strong>拍照小号<br><small>PHOTO ACCOUNT ↗</small></a>
+<a href="https://www.instagram.com/everyone_woo/" target="_blank" rel="noopener noreferrer"><strong>◎ EVERYONE_WOO</strong>常用大号<br><small>MAIN ACCOUNT ↗</small></a>
+</div></section>
+<section class="panel" id="minigame"><h2 class="title">MINI GAME: PIXEL ADVENTURE</h2><p>水泥猫出发去寻找圆佑！收集星星，跳过小坑，抵达终点的传送门。</p><canvas id="game" width="320" height="170" aria-label="像素冒险游戏画面"></canvas><div class="controls"><button class="pixelbtn" id="leftBtn">◀ LEFT</button><button class="pixelbtn" onclick="startGame()">START / AGAIN</button><button class="pixelbtn" id="rightBtn">RIGHT ▶</button><button class="pixelbtn" id="jumpBtn">JUMP ↑</button></div><p id="scoreText">按 START 开始冒险！</p></section>
+<section class="panel" id="music"><h2 class="title">NOW PLAYING: GAM3 BO1</h2><p>圆佑参与作词并演唱的游戏主题曲，给这场像素冒险配个 BGM！</p><div class="musicbox"><div class="musicnote">SEVENTEEN · Your Choice · 03:10</div><iframe src="https://www.youtube-nocookie.com/embed/oUpo878rejU" title="SEVENTEEN - GAM3 BO1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><p>如果播放器没有加载，可以点这里打开官方音源：<a href="https://www.youtube.com/watch?v=oUpo878rejU" target="_blank" rel="noopener">▶ GAM3 BO1</a></p></section>
+<section class="panel" id="tmi"><h2 class="title">WONWOO MEMORY LOG</h2><p>♡ 喜欢的舞台、直播、可爱瞬间，都可以慢慢收进这里。</p><p>♡ GAM3 BO1 是圆佑的游戏直播系列。</p><p>♡ 生日：7月17日。每年一起重新开启生日任务！</p></section>
+<div class="footer">SAVE POINT · WONWOO QUEST<br>非官方粉丝纪念小程序 · KEEP YOUR MEMORIES</div>
+</main>
+<script>
+const discharge=new Date('2027-01-02T00:00:00+09:00');
+function pad(x){return String(x).padStart(2,'0')}
+function updateClock(){let ms=Math.max(0,discharge-new Date()),d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);document.getElementById('mainDays').textContent='D-'+pad(d);document.getElementById('exactTime').textContent=`${d}天 ${pad(h)}时 ${pad(m)}分 ${pad(s)}秒`;}
+updateClock();setInterval(updateClock,1000);
+let now=new Date(),key=now.toLocaleDateString('en-CA'),store=JSON.parse(localStorage.getItem('wwQuest')||'{}');
+function nextBirthday(){let y=now.getFullYear(),b=new Date(y,6,17);if(b<new Date(now.getFullYear(),now.getMonth(),now.getDate()))b=new Date(y+1,6,17);return Math.ceil((b-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000)}
+document.getElementById('birthday').textContent='D-'+nextBirthday();
+function render(){let count=Object.keys(store).filter(k=>store[k]).length;document.getElementById('pawCount').textContent=count;document.getElementById('totalPaws').textContent=count;let yes=!!store[key],btn=document.getElementById('checkBtn');btn.textContent=yes?'已打卡 ✓':'盖爪印！';btn.classList.toggle('done',yes);document.getElementById('todayText').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});let w=document.getElementById('week');w.innerHTML='';let names=['日','一','二','三','四','五','六'];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toLocaleDateString('en-CA'),e=document.createElement('div');e.className='day';e.innerHTML=names[d.getDay()]+'<div class="paw '+(store[k]?'on':'')+'">'+(store[k]?'🐾':'·')+'</div>';w.appendChild(e)}}
+function toggleCheck(){store[key]=!store[key];localStorage.setItem('wwQuest',JSON.stringify(store));render()}render();
+function addPhoto(input){if(!input.files[0])return;let url=URL.createObjectURL(input.files[0]),box=input.parentElement;box.innerHTML='';let img=document.createElement('img');img.src=url;box.appendChild(img)}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+let px=22,py=125,vy=0,stars=[],score=0,playing=false,won=false,frame=0,keys={left:false,right:false};
+const floorY=148,worldEnd=1500;
+function resetGame(){px=22;py=125;vy=0;stars=[260,420,610,790,980,1190,1370].map(x=>({x,y:105,got:false}));score=0;frame=0;won=false;playing=true;}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function drawCat(x,y){rect(x+3,y+9,18,12,'#8b789f');rect(x+5,y+3,14,10,'#8b789f');rect(x+5,y,5,6,'#8b789f');rect(x+15,y,5,6,'#8b789f');rect(x+8,y+7,2,2,'#fff4e7');rect(x+16,y+7,2,2,'#fff4e7');rect(x+11,y+12,3,2,'#d9a9bd');rect(x+1,y+18,5,3,'#655477');rect(x+18,y+18,5,3,'#655477')}
+function draw(){ctx.fillStyle='#dce8f2';ctx.fillRect(0,0,320,170);let cam=Math.max(0,Math.min(worldEnd-320,px-90));
+// pixel sky and distant scenery
+for(let i=0;i<9;i++){let x=((i*57-cam*.25)%420+420)%420;rect(x,22,22,7,'#c8d9e8');rect(x+7,15,10,7,'#c8d9e8')}
+rect(0,floorY,320,22,'#a9c7b5');for(let x=0;x<320;x+=16){rect(x,floorY+4,8,3,'#8eae9c');rect(x+8,floorY+13,5,3,'#8eae9c')}
+// platforms and gaps
+let gaps=[[190,245],[500,555],[700,750],[900,960],[1110,1170],[1300,1350]];
+for(const [a,b] of gaps){let gx=a-cam;rect(gx,floorY,b-a,22,'#dce8f2')}
+// star collectibles
+for(const st of stars)if(!st.got){let x=st.x-cam;rect(x+4,st.y,5,12,'#f0c86d');rect(x,st.y+4,13,5,'#f0c86d');rect(x+4,st.y+4,5,5,'#fff2bd')}
+// goal portal
+let goal=worldEnd-cam;rect(goal,94,20,54,'#9278b7');rect(goal+5,99,10,49,'#f5d9e9');rect(goal+8,106,4,4,'#fff8e9');
+drawCat(px-cam,py);
+rect(7,7,86,15,'#fff8e9');ctx.fillStyle='#51445f';ctx.font='9px monospace';ctx.fillText('STAR '+score+'/7',12,18);
+if(!playing){ctx.fillStyle='rgba(64,52,93,.75)';ctx.fillRect(0,0,320,170);ctx.fillStyle='#fff8e9';ctx.font='10px monospace';ctx.textAlign='center';ctx.fillText(won?'MISSION CLEAR!':'PRESS START',160,83);ctx.font='8px monospace';ctx.fillText(won?'水泥猫成功抵达圆佑身边！':'收集星星，走到右侧传送门',160,101);ctx.textAlign='left'}
+}
+function jump(){if(playing&&py>=floorY-23)vy=-7.7}
+function moveStep(){if(!playing)return;frame++;if(keys.left)px-=2.4;if(keys.right)px+=2.4;px=Math.max(0,Math.min(worldEnd-24,px));vy+=.34;py+=vy;
+let gaps=[[190,245],[500,555],[700,750],[900,960],[1110,1170],[1300,1350]],overGap=gaps.some(([a,b])=>px+18>a&&px<b);
+if(py>=floorY-23&&!overGap){py=floorY-23;vy=0}else if(py>180){px=Math.max(0,px-45);py=105;vy=0}
+for(const st of stars)if(!st.got&&Math.abs(px-st.x)<18&&Math.abs(py-st.y)<24){st.got=true;score++}
+if(px>=worldEnd-26){playing=false;won=true;document.getElementById('scoreText').textContent='MISSION CLEAR！收集到 '+score+' 颗星星 ✦'}else document.getElementById('scoreText').textContent='STAR: '+score+'/7　继续向右前进！';draw();if(playing)requestAnimationFrame(moveStep)}
+function startGame(){resetGame();draw();document.getElementById('scoreText').textContent='冒险开始！用左右键移动，JUMP 跳跃。';requestAnimationFrame(moveStep)}
+function bindHold(id,key){let el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false))}
+bindHold('leftBtn','left');bindHold('rightBtn','right');document.getElementById('jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.key==='ArrowUp'||e.key===' ')jump()});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});draw();
+</script>
+</body></html>
